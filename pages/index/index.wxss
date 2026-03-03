@@ -1,0 +1,149 @@
+.page-wrap {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: 680rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 32rpx rgba(17, 24, 39, 0.08);
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.status {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.status.loading {
+  color: #2563eb;
+}
+
+.error-box {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  background: #fef2f2;
+  border-radius: 16rpx;
+}
+
+.error-text {
+  color: #dc2626;
+  font-size: 26rpx;
+}
+
+.price-section {
+  margin-top: 24rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.price {
+  font-size: 72rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.unit {
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.change {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.change.up {
+  color: #dc2626;
+}
+
+.change.down {
+  color: #16a34a;
+}
+
+.change.flat {
+  color: #6b7280;
+}
+
+.update-time {
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.refresh-btn {
+  margin-top: 24rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  font-size: 28rpx;
+  border: none;
+}
+
+.chart-box {
+  margin-top: 32rpx;
+}
+
+.chart-header {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 12rpx;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 260rpx;
+  background: #f9fafb;
+  border-radius: 16rpx;
+}
+
+.source {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #1f2937;
+    box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.35);
+  }
+
+  .status,
+  .unit,
+  .update-time,
+  .chart-header,
+  .source {
+    color: #d1d5db;
+  }
+
+  .chart-canvas {
+    background: #111827;
+  }
+
+  .error-box {
+    background: rgba(220, 38, 38, 0.15);
+  }
+}
