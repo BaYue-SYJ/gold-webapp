@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>黄金价格追踪小程序</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>黄金价格追踪</h1>
+        <p>使用免费公开 API，追踪美国现货金价与中国折算金价。</p>
+      </header>
+
+      <section class="price-grid">
+        <article class="card">
+          <h2>美国黄金价格</h2>
+          <p class="price" id="usPrice">--</p>
+          <p class="hint">单位：美元 / 盎司 (USD/oz)</p>
+        </article>
+
+        <article class="card">
+          <h2>中国黄金价格（折算）</h2>
+          <p class="price" id="cnPrice">--</p>
+          <p class="hint">单位：人民币 / 克 (CNY/g)</p>
+        </article>
+      </section>
+
+      <section class="meta">
+        <p id="status">正在加载...</p>
+        <p id="updateTime">更新时间：--</p>
+        <button id="refreshBtn" type="button">立即刷新</button>
+      </section>
+
+      <section class="sources">
+        <h3>数据来源</h3>
+        <ul>
+          <li>金价：metals.live 免费现货接口</li>
+          <li>汇率：open.er-api.com 免费汇率接口</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
