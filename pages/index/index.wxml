@@ -1,0 +1,33 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="title-row">
+      <text class="title">XAU / USD</text>
+      <text class="status {{loading ? 'loading' : ''}}">{{loading ? '加载中...' : '实时数据'}}</text>
+    </view>
+
+    <view wx:if="{{error}}" class="error-box">
+      <text class="error-text">{{error}}</text>
+    </view>
+
+    <view class="price-section" wx:else>
+      <text class="price">{{priceText}}</text>
+      <text class="unit">USD / oz</text>
+      <text class="change {{trendClass}}">{{changeText}}</text>
+      <text class="update-time">更新时间：{{updateTimeText}}</text>
+    </view>
+
+    <button class="refresh-btn" bindtap="handleManualRefresh" loading="{{loading}}" disabled="{{loading}}">手动刷新</button>
+
+    <view class="chart-box">
+      <view class="chart-header">
+        <text>最近价格走势（{{history.length}}点）</text>
+      </view>
+      <canvas canvas-id="priceChart" class="chart-canvas" style="width: 100%; height: 260rpx;" width="{{canvasWidth}}" height="{{canvasHeight}}"></canvas>
+    </view>
+
+    <view class="source">
+      <text>数据来源：Gold API（https://api.gold-api.com/v1/latest/XAU/USD）</text>
+      <text>自动刷新间隔：60 秒，下拉页面也可刷新。</text>
+    </view>
+  </view>
+</view>
