@@ -25,10 +25,14 @@ Page({
     trendClass: 'flat',
     loading: false,
     error: '',
-    history: []
+    history: [],
+    canvasWidth: 320,
+    canvasHeight: 140
   },
 
   refreshTimer: null,
+  isFetching: false,
+  lastFetchAt: 0,
 
   onLoad() {
     this.loadPriceData({ showLoading: true });
@@ -38,6 +42,11 @@ Page({
   onShow() {
     if (!this.refreshTimer) {
       this.startAutoRefresh();
+    }
+
+    const now = Date.now();
+    if (now - this.lastFetchAt > REFRESH_INTERVAL) {
+      this.loadPriceData({ showLoading: false, silent: true });
     }
   },
 
@@ -73,6 +82,11 @@ Page({
   },
 
   async loadPriceData({ showLoading = false, silent = false } = {}) {
+    if (this.isFetching) {
+      return;
+    }
+
+    this.isFetching = true;
     try {
       this.setData({ loading: true, error: '' });
 
@@ -102,6 +116,7 @@ Page({
       });
 
       this.drawPriceChart(history);
+      this.lastFetchAt = Date.now();
     } catch (error) {
       console.error('加载金价失败:', error);
       this.setData({
@@ -119,6 +134,7 @@ Page({
         wx.hideLoading();
       }
       this.setData({ loading: false });
+      this.isFetching = false;
     }
   },
 
@@ -135,8 +151,13 @@ Page({
         return;
       }
 
-      const width = rect.width;
-      const height = rect.height;
+      const dpr = wx.getWindowInfo ? wx.getWindowInfo().pixelRatio : 1;
+      const width = Math.max(Math.floor(rect.width), 1);
+      const height = Math.max(Math.floor(rect.height), 1);
+      this.setData({
+        canvasWidth: width * dpr,
+        canvasHeight: height * dpr
+      });
       const padding = 16;
       const minPrice = Math.min(...history);
       const maxPrice = Math.max(...history);
@@ -144,6 +165,7 @@ Page({
       const stepX = (width - padding * 2) / (history.length - 1);
 
       const ctx = wx.createCanvasContext('priceChart', this);
+      ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
       ctx.setStrokeStyle('#d1d5db');

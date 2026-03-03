@@ -22,7 +22,7 @@
       <view class="chart-header">
         <text>最近价格走势（{{history.length}}点）</text>
       </view>
-      <canvas canvas-id="priceChart" class="chart-canvas"></canvas>
+      <canvas canvas-id="priceChart" class="chart-canvas" style="width: 100%; height: 260rpx;" width="{{canvasWidth}}" height="{{canvasHeight}}"></canvas>
     </view>
 
     <view class="source">
